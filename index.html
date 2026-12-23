@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向摄影初学者的手机摄影参数参考与学习指南。">
+  <title>手机摄影参数指南</title>
+  <style>
+    :root { color-scheme: light; --ink:#20242b; --muted:#667085; --line:#e7e9ee; --paper:#f6f7f9; --accent:#315bd6; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+    header { background:#111827; color:white; padding:34px 20px 42px; }
+    .wrap { width:min(960px, calc(100% - 32px)); margin:auto; }
+    .eyebrow { color:#b8c7ff; font-size:.88rem; letter-spacing:.08em; }
+    h1 { margin:.35rem 0; font-size:clamp(2rem,5vw,3rem); line-height:1.2; }
+    header p { color:#d5d9e2; max-width:650px; margin-bottom:0; }
+    main { padding:26px 0 50px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:16px; padding:22px; margin:0 0 18px; box-shadow:0 4px 18px #18223008; }
+    h2 { font-size:1.25rem; margin:0 0 12px; }
+    .scene-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; }
+    button { border:1px solid #d8dce5; border-radius:10px; background:white; padding:11px 14px; font:inherit; cursor:pointer; color:var(--ink); }
+    button:hover { border-color:var(--accent); }
+    button[aria-pressed="true"] { background:#edf2ff; border-color:var(--accent); color:#2148b5; font-weight:650; }
+    .result { background:#f7f9ff; border:1px solid #dce5ff; border-radius:12px; padding:16px; margin-top:16px; }
+    .result h3 { margin:0 0 8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+    .chip { background:white; border:1px solid #dfe5f3; border-radius:8px; padding:6px 10px; font-size:.93rem; }
+    .note { color:var(--muted); font-size:.93rem; }
+    .terms { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+    .term { border:1px solid var(--line); border-radius:12px; padding:14px; }
+    .term strong { display:block; margin-bottom:4px; }
+    footer { color:var(--muted); text-align:center; padding:20px; font-size:.9rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">BEGINNER'S FIELD GUIDE</div>
+      <h1>手机摄影参数指南</h1>
+      <p>从场景出发，理解 ISO、快门与曝光补偿。这里的数值是起点，不是固定答案；请根据现场光线和手机表现微调。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="scene-title">
+      <h2 id="scene-title">选择拍摄场景</h2>
+      <p class="note">选择一个场景，查看适合初学者尝试的专业模式起始参数。</p>
+      <div class="scene-grid" id="scene-buttons">
+        <button type="button" data-scene="day" aria-pressed="true">☀️ 白天户外</button>
+        <button type="button" data-scene="night" aria-pressed="false">🌃 夜景</button>
+        <button type="button" data-scene="snow" aria-pressed="false">❄️ 雪景</button>
+        <button type="button" data-scene="sunset" aria-pressed="false">🌇 日落</button>
+        <button type="button" data-scene="indoor" aria-pressed="false">🏠 室内</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <h3 id="scene-name">白天户外</h3>
+        <div class="chips" id="scene-values"></div>
+        <p id="scene-tip"></p>
+      </div>
+      <p class="note">提示：不同手机的镜头、传感器和计算摄影策略不同。以上仅供学习参考；拍摄时优先检查高光、暗部和画面清晰度。</p>
+    </section>
+
+    <section class="panel">
+      <h2>三个常用参数</h2>
+      <div class="terms">
+        <div class="term"><strong>ISO｜感光度</strong>数值越高，画面通常越亮，但噪点也可能增加。光线充足时尽量使用较低 ISO。</div>
+        <div class="term"><strong>快门速度｜S</strong>决定曝光时间。速度越慢，进光越多，但手持拍摄更容易模糊；拍摄运动物体通常需要更快快门。</div>
+        <div class="term"><strong>曝光补偿｜EV</strong>用于让自动测光结果变亮或变暗。雪景容易被拍灰，可尝试适度增加 EV，并检查高光是否过曝。</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>拍摄前快速检查</h2>
+      <ul>
+        <li>擦干净镜头，确认镜头没有水渍或指纹。</li>
+        <li>先确定主体，再调整构图和曝光。</li>
+        <li>夜景尽量让手机保持稳定；有条件时使用支撑物或三脚架。</li>
+        <li>拍摄雪景时注意保留雪面纹理，避免亮部完全变白。</li>
+        <li>重要场景可以拍摄多张不同曝光的照片，再选择效果自然的一张。</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>关于这个项目</h2>
+      <p>这是一个面向摄影初学者的中文学习小工具。欢迎提出修正建议、补充场景经验，或通过 GitHub Issues 报告问题。</p>
+      <p class="note">项目内容为一般摄影学习参考，不代表适用于所有手机型号或所有光线环境。</p>
+    </section>
+  </main>
+  <footer>手机摄影参数指南 · 开源学习项目</footer>
+  <script>
+    const scenes = {
+      day: { name:"白天户外", values:["ISO：50–100","快门：1/250–1/1000s","EV：0 起步"], tip:"光线充足时先用低 ISO。拍摄行人或移动主体时，可提高快门速度；如果画面太暗，再调整其他参数。" },
+      night: { name:"夜景", values:["ISO：50–400 起步","快门：手持先试 1/15–1/60s","EV：按画面微调"], tip:"夜景优先保持手机稳定。手持时不要一味延长曝光；如果主体在移动，较快快门通常更容易拍清楚。使用三脚架时可尝试更长曝光和低 ISO。" },
+      snow: { name:"雪景", values:["ISO：50–100","快门：1/500s 左右起步","EV：+0.3 至 +1.0 试拍"], tip:"相机测光可能把大片白雪拍得偏灰。适度增加曝光补偿，并查看直方图或高光警告，避免雪面细节丢失。" },
+      sunset: { name:"日落", values:["ISO：50–100","快门：1/125s 起步","EV：-0.3 至 -1.0 试拍"], tip:"为了保留天空颜色，可以略微降低曝光。对着天空测光后重新构图，注意前景是否变得过暗。" },
+      indoor: { name:"室内", values:["ISO：100–800 起步","快门：1/60s 或更快","EV：0 起步"], tip:"室内光线通常较弱。拍摄人物时尽量保持较快快门，并靠近光源；必要时提高 ISO，避免因快门过慢造成模糊。" }
+    };
+    const buttons = [...document.querySelectorAll("[data-scene]")];
+    function showScene(key) {
+      const scene = scenes[key];
+      document.getElementById("scene-name").textContent = scene.name;
+      document.getElementById("scene-values").innerHTML = scene.values.map(v => `<span class="chip">${v}</span>`).join("");
+      document.getElementById("scene-tip").textContent = scene.tip;
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scene === key)));
+    }
+    buttons.forEach(button => button.addEventListener("click", () => showScene(button.dataset.scene)));
+    showScene("day");
+  </script>
+</body>
+</html>
